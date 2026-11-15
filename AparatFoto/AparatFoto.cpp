@@ -69,7 +69,28 @@ public:
 		}
 	}
 
+	//operator de atribuire
+	AparatFoto& operator=(const AparatFoto& a) {
+		if (this != &a) {
+			int* vectorNou = NULL;
+			if (a.nrModuri > 0 && a.nrFotografiipeMod != NULL) {
+				vectorNou = new int[a.nrModuri];
+				for (int i = 0; i < a.nrModuri; i++) {
+					vectorNou[i] = a.nrFotografiipeMod[i];
+				}
+			}
+			this->capacitateBaterie = a.capacitateBaterie;
+			this->tipSenzor = a.tipSenzor;
+			this->diagonalaEcran = a.diagonalaEcran;
+			this->areBlitz = a.areBlitz;
+			if (this->nrFotografiipeMod != NULL) {
+				delete[] this->nrFotografiipeMod;
+			}
+			this->nrModuri = a.nrModuri;
+			this->nrFotografiipeMod = vectorNou;
+		}
 
+	}
 
 
 
@@ -195,10 +216,14 @@ void main() {
 	AparatFoto a4(a3);
 	cout << endl;
 	cout << "Aparat 4 -constructor de copiere" << endl;
+	a4.afisare();
 
+	//apelul operatorului de atribuire
 
-
-
+	a1 = a3;
+	cout << endl;
+	cout << "Aparat 1 -dupa peratorul =" << endl;
+	a1.afisare();
 
 
 
