@@ -229,6 +229,12 @@ void main() {
 	cout << endl;
 	cout << "Baterie modificata a2: " << a2.getCapacitateBaterie() << endl;
 
+	//apel setter vector
+	int valoriNoi[] = { 20, 40, 60, 80 };
+	a2.setNrFotografiipeMod(valoriNoi, 4);
+	cout << endl;
+	cout << "Aparat 2 -vector modificat" << endl;
+	a2.afisare();
 
 	//apelul functiei statice
 	cout << endl;
