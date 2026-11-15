@@ -1,0 +1,104 @@
+#include<iostream>
+using namespace std;
+
+class AparatFoto {
+	static int nrAparate;
+	const int id;
+
+private:
+	int capacitateBaterie;
+	string tipSenzor;
+
+public:
+	float diagonalaEcran;
+	bool areBlitz;
+	int nrModuri;
+	int* nrFotografiipeMod;
+
+	//getter + setter
+
+	int getID() {
+		return id;
+	}
+	int getCapacitateBaterie() {
+		return capacitateBaterie;
+	}
+
+	void setCapacitateBaterie(int capacitateBaterie) {
+		if (capacitateBaterie > 0) {
+			this->capacitateBaterie = capacitateBaterie;
+		}
+	}
+
+	string getTipSenzor() {
+		return tipSenzor;
+	}
+	void setTipSenzor(string tipSenzor) {
+		if (tipSenzor.length() > 0) {
+			this->tipSenzor = tipSenzor;
+		}
+	}
+
+	float getDiagonalaEcran() {
+		return diagonalaEcran;
+	}
+	void setDiagonalaEcran(float diagonalaEcran) {
+		if (diagonalaEcran > 0) {
+			this->diagonalaEcran = diagonalaEcran;
+		}
+	}
+
+	bool getBlitz() {
+		return areBlitz;
+	}
+
+	void setBlitz(bool areBlitz) {
+		this->areBlitz = areBlitz;
+	}
+	int getNrModuri() {
+		return nrModuri;
+	}
+	int* getNrFotografiiPeMod() {
+		return nrFotografiipeMod;
+	}
+	void setNrFotografiipeMod(const int* vector, int dim) {
+		if (dim > 0 && vector != NULL) {
+			int* vectorNou = new int[dim];
+			for (int i = 0; i < dim; i++) {
+				vectorNou[i] = vector[i];
+			}
+			if (this->nrFotografiipeMod != NULL) {
+				delete[] this->nrFotografiipeMod;
+			}
+			this->nrFotografiipeMod = vectorNou;
+			this->nrModuri = dim;
+		}
+	}
+
+	//setter pt un element
+	void setNrFotografiiModPrecizat(int index, int numar) {
+		if (index >= 0 && index < this->nrModuri) {
+			if (numar >= 0 && nrFotografiipeMod != NULL) {
+				this->nrFotografiipeMod[index] = numar;
+			}
+		}
+	}
+	//functie statica
+	static int cateAparate() {
+		return nrAparate;
+	}
+
+
+
+
+
+
+
+
+
+};
+int AparatFoto::nrAparate = 0;
+
+void main() {
+
+}
