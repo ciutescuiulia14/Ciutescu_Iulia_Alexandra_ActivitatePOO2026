@@ -53,6 +53,21 @@ public:
 		}
 
 	}
+	//constructor de copiere
+	AparatFoto(const AparatFoto& a) : id(nrAparate++) {
+		this->capacitateBaterie = a.capacitateBaterie;
+		this->tipSenzor = a.tipSenzor;
+		this->diagonalaEcran = a.diagonalaEcran;
+		this->areBlitz = a.areBlitz;
+		this->nrModuri = a.nrModuri;
+		this->nrFotografiipeMod = NULL;
+		if (a.nrModuri >> 0 && a.nrFotografiipeMod != NULL) {
+			this->nrFotografiipeMod = new int[a.nrModuri];
+			for (int i = 0; i < a.nrModuri; i++) {
+				this->nrFotografiipeMod[i] = a.nrFotografiipeMod[i];
+			}
+		}
+	}
 
 
 
@@ -155,8 +170,11 @@ void main() {
 	cout << endl;
 	cout << "Aparat 3 -constructor cu toti parametrii" << endl;
 
+	//apel constructor de copiere
 
-
+	AparatFoto a4(a3);
+	cout << endl;
+	cout << "Aparat 4 -constructor de copiere" << endl;
 
 
 
