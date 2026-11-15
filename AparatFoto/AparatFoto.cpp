@@ -92,14 +92,6 @@ public:
 
 	}
 
-
-
-
-
-
-
-
-
 	//getter + setter
 
 	int getID() {
@@ -186,7 +178,12 @@ public:
 		}
 		cout << endl;
 	}
-
+	//destructor
+	~AparatFoto() {
+		if (this->nrFotografiipeMod != NULL) {
+			delete[] this->nrFotografiipeMod;
+		}
+	}
 
 
 
