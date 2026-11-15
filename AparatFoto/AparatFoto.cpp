@@ -36,7 +36,23 @@ public:
 		this->nrFotografiipeMod = NULL;
 	}
 
+	//constructor cu toti parametrii
+	AparatFoto(int capacitateBaterie, string tipSenzor, float diagonalaEcran, bool areBlitz, int nrModuri,
+		const int* nrFotografiiPeMod) : id(nrAparate++) {
+		this->capacitateBaterie = capacitateBaterie;
+		this->tipSenzor = tipSenzor;
+		this->diagonalaEcran = diagonalaEcran;
+		this->areBlitz = areBlitz;
+		
+		if (nrModuri > 0 && nrFotografiiPeMod != NULL) {
+			this->nrModuri = nrModuri;
+			this->nrFotografiipeMod = new int[nrModuri];
+			for (int i = 0; i < nrModuri; i++) {
+				this->nrFotografiipeMod[i] = nrFotografiiPeMod[i];
+			}
+		}
 
+	}
 
 
 
@@ -133,7 +149,11 @@ void main() {
 	AparatFoto a2 (3500, 3.5f, true);
 	cout << " Aparat 2 -constructor cu 3 parametrii" << endl;
 
-
+	//apelul constructorului cu toti parametrii
+	int fotografii[] = { 100, 250, 75 };
+	AparatFoto a3 (4500, "CCD", 4.0f, false,3, fotografii);
+	cout << endl;
+	cout << "Aparat 3 -constructor cu toti parametrii" << endl;
 
 
 
