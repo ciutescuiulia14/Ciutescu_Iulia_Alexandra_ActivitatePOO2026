@@ -222,6 +222,14 @@ void main() {
 	cout << "Aparat 1 -dupa peratorul =" << endl;
 	a1.afisare();
 
+	//apel setter
+	a2.setCapacitateBaterie(6000);
+
+	//apel getter
+	cout << endl;
+	cout << "Baterie modificata a2: " << a2.getCapacitateBaterie() << endl;
+
+
 	//apelul functiei statice
 	cout << endl;
 	cout << "Numarul total de aparate create este : ";
