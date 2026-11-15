@@ -25,9 +25,16 @@ public:
 		this->nrFotografiipeMod = NULL;
 	}
 
+	//constructor cu 3 parametrii
 
-
-
+	AparatFoto(int capacitateaBaterie, float diagonalaEcran, bool areBlitz) : id(nrAparate++) {
+		this->capacitateBaterie = capacitateaBaterie;
+		this->tipSenzor = "CMOS";
+		this->diagonalaEcran = diagonalaEcran;
+		this->areBlitz = areBlitz;
+		this->nrModuri = 0;
+		this->nrFotografiipeMod = NULL;
+	}
 
 
 
@@ -114,14 +121,6 @@ public:
 		return nrAparate;
 	}
 
-
-
-
-
-
-
-
-
 };
 int AparatFoto::nrAparate = 0;
 
@@ -129,4 +128,21 @@ void main() {
 	//apelul constructorului implicit
 	AparatFoto a1;
 	cout << "Aparat 1 -constructor implicit" << endl;
+
+	//apelul constructorului cu 3 parametrii
+	AparatFoto a2 (3500, 3.5f, true);
+	cout << " Aparat 2 -constructor cu 3 parametrii" << endl;
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
