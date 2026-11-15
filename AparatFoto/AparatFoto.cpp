@@ -222,7 +222,10 @@ void main() {
 	cout << "Aparat 1 -dupa peratorul =" << endl;
 	a1.afisare();
 
-
+	//apelul functiei statice
+	cout << endl;
+	cout << "Numarul total de aparate create este : ";
+	cout << AparatFoto::cateAparate() << endl;
 
 
 }
