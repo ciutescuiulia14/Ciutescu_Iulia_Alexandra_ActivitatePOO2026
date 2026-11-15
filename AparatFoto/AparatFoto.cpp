@@ -151,6 +151,23 @@ public:
 	static int cateAparate() {
 		return nrAparate;
 	}
+	//functia de afisare
+	void afisare() {
+		cout << "ID: " << id << endl;
+		cout << "Capacitate baterie: " << capacitateBaterie << endl;
+		cout << "Tip senzor: " << tipSenzor << endl;
+		cout << "Diagonala ecran: " << diagonalaEcran << endl;
+		cout << "Are blit : " << areBlitz << endl;
+		cout << "Numar moduri: " << nrModuri << endl;
+		cout << "Fotografii pe fiecare mod: ";
+		for (int i = 0; i < nrModuri; i++) {
+			cout << nrFotografiipeMod[i] << " ";
+		}
+		cout << endl;
+	}
+
+
+
 
 };
 int AparatFoto::nrAparate = 0;
@@ -169,6 +186,9 @@ void main() {
 	AparatFoto a3 (4500, "CCD", 4.0f, false,3, fotografii);
 	cout << endl;
 	cout << "Aparat 3 -constructor cu toti parametrii" << endl;
+
+	//apelul functiei de afisare
+	a3.afisare();
 
 	//apel constructor de copiere
 
