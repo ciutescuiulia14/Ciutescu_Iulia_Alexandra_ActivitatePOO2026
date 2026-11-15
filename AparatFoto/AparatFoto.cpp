@@ -15,6 +15,32 @@ public:
 	int nrModuri;
 	int* nrFotografiipeMod;
 
+	//constructor implicit
+	AparatFoto() : id(nrAparate++) {
+		this->capacitateBaterie = 2000;
+		this->tipSenzor = "CMOS";
+		this->diagonalaEcran = 3.0f;
+		this->areBlitz = true;
+		this->nrModuri = 0;
+		this->nrFotografiipeMod = NULL;
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	//getter + setter
 
 	int getID() {
@@ -100,5 +126,7 @@ public:
 int AparatFoto::nrAparate = 0;
 
 void main() {
-
+	//apelul constructorului implicit
+	AparatFoto a1;
+	cout << "Aparat 1 -constructor implicit" << endl;
 }
