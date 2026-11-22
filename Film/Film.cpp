@@ -149,7 +149,32 @@ public:
 		this->nrActori = 0;
 		this->salariiActori = nullptr;
 	}
+	//constructor de copiere
+	Film(const Film& copie) : idFilm(++nrFilme) {
+		if (copie.titlu != nullptr && strlen(copie.titlu) > 0) {
+			this->titlu = new char[strlen(copie.titlu) + 1];
+			strcpy_s(this->titlu, strlen(copie.titlu) + 1, copie.titlu);
+		}
 
+		else {
+			this->titlu = nullptr;
+		}
+
+		this->regizor = copie.regizor;
+		this->durata = copie.durata;
+		this->nrActori = copie.nrActori;
+
+		if (copie.salariiActori != nullptr && copie.nrActori > 0) {
+			this->salariiActori = new float[copie.nrActori];
+			for (int i = 0; i < copie.nrActori; i++) {
+				this->salariiActori[i] = copie.salariiActori[i];
+			}
+		}
+		else {
+			this->nrActori = 0;
+			this->salariiActori = nullptr;
+		}
+	}
 
 
 
@@ -191,6 +216,9 @@ float vector[] = { 4000.5f, 5000.5f, 7000.5f };
 	//apel + testare construtor cu 2 param
 	Film film2Param("Titanic", "James Cmeron");
 	cout << endl << "Id-ul filmului -> prin constructor cu 2 param este: " << film2Param.getIdFilm();
+	//apel+testare construtor de copiere
+	Film filmCopie = film;
+	cout << endl << "Id-ul filmului -> prin constructor de copiere este: " << filmCopie.getIdFilm();
 
 return 0;
 }
