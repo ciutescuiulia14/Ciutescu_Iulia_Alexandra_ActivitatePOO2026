@@ -176,8 +176,53 @@ public:
 		}
 	}
 
+	//operator=
+	void operator=(const Film& copie) {
+		if (this != &copie) {
+			if (this->titlu != nullptr) {
+				delete[] this->titlu;
+				this->titlu = nullptr;
+			}
+			if (copie.titlu != nullptr && strlen(copie.titlu) > 0) {
+				this->titlu = new char[strlen(copie.titlu) + 1];
+				strcpy_s(this->titlu, strlen(copie.titlu) + 1, copie.titlu);
+			}
 
+			else {
+				this->titlu = nullptr;
+			}
 
+			this->regizor = copie.regizor;
+			this->durata = copie.durata;
+			this->nrActori = copie.nrActori;
+
+			if (this->salariiActori != nullptr) {
+				delete[] this->salariiActori;
+				this->salariiActori = nullptr;
+			}
+			if (copie.salariiActori != nullptr && copie.nrActori > 0) {
+				this->salariiActori = new float[copie.nrActori];
+				for (int i = 0; i < copie.nrActori; i++) {
+					this->salariiActori[i] = copie.salariiActori[i];
+				}
+			}
+			else {
+				this->nrActori = 0;
+				this->salariiActori = nullptr;
+			}
+		}
+	}
+	//destructor
+
+	~Film() {
+		if (this->titlu != nullptr) {
+			delete[] this->titlu;
+		}
+
+		if (this->salariiActori != nullptr) {
+			delete[] this->salariiActori;
+		}
+	}
 
 
 
@@ -219,6 +264,12 @@ float vector[] = { 4000.5f, 5000.5f, 7000.5f };
 	//apel+testare construtor de copiere
 	Film filmCopie = film;
 	cout << endl << "Id-ul filmului -> prin constructor de copiere este: " << filmCopie.getIdFilm();
+	//apel+testare operator =
+	filmDefault = film;
+	cout << endl << "Id-ul filmului -> prin operator = este: " << filmDefault.getIdFilm();
+
+
+
 
 return 0;
 }
