@@ -157,6 +157,45 @@ public:
 		}
 	}
 
+	//operator=
+
+	void operator=(const Companie& copie) {
+		cout << endl << "operator=";
+		if (this != &copie) {
+			if (this->numeCompanie != nullptr) {
+				delete[] this->numeCompanie;
+				this->numeCompanie = nullptr;
+			}
+			if (copie.numeCompanie != nullptr) {
+				this->numeCompanie = new char[strlen(copie.numeCompanie) + 1];
+				strcpy_s(this->numeCompanie, strlen(copie.numeCompanie) + 1, copie.numeCompanie);
+			}
+			else {
+				this->numeCompanie = nullptr;
+			}
+
+
+			this->domeniuActivitate = copie.domeniuActivitate;
+			this->cifraAfaceri = copie.cifraAfaceri;
+			this->anInfiintare = copie.anInfiintare;
+			this->nrAngajati = copie.nrAngajati;
+
+			if (this->salariiAngajati != nullptr) {
+				delete[] this->salariiAngajati;
+				this->salariiAngajati = nullptr;
+			}
+			if (copie.salariiAngajati != nullptr) {
+				this->salariiAngajati = new float[copie.nrAngajati];
+				for (int i = 0; i < copie.nrAngajati; i++) {
+					this->salariiAngajati[i] = copie.salariiAngajati[i];
+				}
+			}
+			else {
+				this->salariiAngajati = nullptr;
+			}
+
+		}
+	}
 
 
 
@@ -199,9 +238,9 @@ void main() {
 	cout << endl << "Id - ul companiei -> prin constructorul de copiere este : " << companie2.getIdCompanie();
 
 
-
-
-
+	//apel+testare operator=
+	companieDefault = companie;
+	cout << endl << "Id - ul companiei -> prin operatorul= este : " << companieDefault.getIdCompanie();
 
 
 
