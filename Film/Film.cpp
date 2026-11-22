@@ -223,7 +223,33 @@ public:
 			delete[] this->salariiActori;
 		}
 	}
+	//operator de afisare
+	friend ostream& operator<<(ostream& out, const Film f) {
+		out << endl << "Id film: " << f.idFilm;
+		if (f.titlu != nullptr) {
+			out << endl << "Titlu: " << f.titlu;
+		}
+		else
+		{
+			out << endl << "Titlu nespecificat: ";
+		}
+		out << endl << "Regizor: " << f.regizor;
+		out << endl << "Durata: " << f.durata;
+		out << endl << "Nr actori: " << f.nrActori;
 
+		if (f.salariiActori != nullptr && f.nrActori > 0) {
+			out << endl << "Salarii actori:";
+			for (int i = 0; i < f.nrActori; i++) {
+				out << f.salariiActori[i] << ", ";
+			}
+		}
+		else
+		{
+			out << endl << "Salarii nespecificate: ";
+		}
+
+		return out;
+	}
 
 
 
@@ -267,7 +293,9 @@ float vector[] = { 4000.5f, 5000.5f, 7000.5f };
 	//apel+testare operator =
 	filmDefault = film;
 	cout << endl << "Id-ul filmului -> prin operator = este: " << filmDefault.getIdFilm();
-
+	//operator de afisare<<
+	cout << endl << "Afisare film: ";
+	cout << endl << film;
 
 
 
