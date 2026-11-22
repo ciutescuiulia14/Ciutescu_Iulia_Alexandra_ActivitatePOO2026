@@ -1,0 +1,116 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+class Companie {
+private:
+	const int idCompanie;
+	static int nrCompanii;
+
+	char* numeCompanie;
+	string domeniuActivitate;
+	float cifraAfaceri;
+	int anInfiintare;
+
+
+	int nrAngajati;
+	float* salariiAngajati;
+
+
+//getteri + setteri
+public:
+
+	int getIdCompanie() { //cerinta 1 get pt atributul constant
+		return this->idCompanie;
+	}
+
+	int getNrCompanii() {
+		return this->nrCompanii;
+	}
+
+
+	char* getNumeCompanie() {
+		return this->numeCompanie;
+	}
+
+	void setNumeCompanie(const char* numeCompanie) { //cerinta 2 set pt atributul alocat dinamic
+		if (strlen(numeCompanie) > 0) {
+			if (this->numeCompanie != nullptr) {
+				delete[] this->numeCompanie;
+			}
+			this->numeCompanie = new char[strlen(numeCompanie) + 1];
+			strcpy_s(this->numeCompanie, strlen(numeCompanie) + 1, numeCompanie);
+		}
+	}
+
+	string getDomeniuActivitate() {
+		return this->domeniuActivitate;
+	}
+	void setDomeniuActivitate(string domeniuActivitate) {
+		this->domeniuActivitate = domeniuActivitate;
+	}
+
+	float getCifraAfaceri() {
+		return this->cifraAfaceri;
+	}
+	void setCifraAfaceri(float cifraAfaceri) {
+		this->cifraAfaceri = cifraAfaceri;
+	}
+
+	int getAnInfiintare() {
+		return this->anInfiintare;
+	}
+	void setAnInfiintare(int anInfiintare) {
+		if (anInfiintare > 0 && anInfiintare <= 2026) {
+			this->anInfiintare = anInfiintare;
+		}
+	}
+	int getNrAngajati() {
+		return this->nrAngajati;
+	}
+
+	float* getSalariiAngajati() {
+		return this->salariiAngajati;
+	}
+	void setSalariiAngajati(int nrAngajati, float* salariiAngajati) {
+		if (nrAngajati > 0) {
+			this->nrAngajati = nrAngajati;
+			if (this->salariiAngajati != nullptr) {
+				delete[] this->salariiAngajati;
+			}
+			this->salariiAngajati = new float[nrAngajati];
+			for (int i = 0; i < nrAngajati; i++) {
+				this->salariiAngajati[i] = salariiAngajati[i];
+			}
+		}
+	}
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+};
+
+
+
+
+
+
+void main() {
+}
