@@ -82,7 +82,15 @@ public:
 
 	}
 
+	//constructor implicit
 
+	Film() : idFilm(++nrFilme) {
+		this->titlu = nullptr;
+		this->regizor = "Necunoscut";
+		this->durata = 0;
+		this->nrActori = 0;
+		this->salariiActori = nullptr;
+	}
 
 
 
@@ -113,6 +121,14 @@ int Film::nrFilme = 0;
 int main() {
 
 
+
+int nrActori = 3;
+
+float vector[] = { 4000.5f, 5000.5f, 7000.5f };
+
+//apel+testare construtor implicit
+	Film filmDefault;
+	cout << endl << "Id-ul filmului -> prin constructor implicit este: " << filmDefault.getIdFilm();
 
 
 
