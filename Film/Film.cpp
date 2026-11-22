@@ -117,7 +117,22 @@ public:
 		}
 	}
 
-	
+	//constructor cu 1 param
+	Film(const char* titlu) : idFilm(++nrFilme) {
+		if (titlu != nullptr && strlen(titlu) > 0) {
+			this->titlu = new char[strlen(titlu) + 1];
+			strcpy_s(this->titlu, strlen(titlu) + 1, titlu);
+		}
+
+		else {
+			this->titlu = nullptr;
+		}
+		this->regizor = "Necunoscut";
+		this->durata = 0;
+		this->nrActori = 0;
+		this->salariiActori = nullptr;
+
+	}
 
 
 
@@ -156,7 +171,9 @@ float vector[] = { 4000.5f, 5000.5f, 7000.5f };
 	//apel+testare construtor cu toti param
 	Film film("Avatar", "James Cameron", 140, 3, vector);
 	cout << endl << "Id-ul filmului -> prin constructor cu toti param este: " << film.getIdFilm();
-
+	//apel+testare construtor cu 1 param
+	Film film1Param("Alien");
+	cout << endl << "Id-ul filmului -> prin constructor cu 1 param este: " << film1Param.getIdFilm();
 
 
 return 0;
