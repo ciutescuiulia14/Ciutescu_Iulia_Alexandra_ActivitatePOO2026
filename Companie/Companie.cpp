@@ -96,7 +96,24 @@ public:
 		this->salariiAngajati = nullptr;
 	}
 
+	//constructor cu toti parametrii
+	Companie(const char* numeCompanie, string domeniuActivitate, float cifraAfaceri,
+		int anInfiintare, int nrAngajati, const float* salariiAngajati) :idCompanie(++nrCompanii) {
 
+		this->numeCompanie = new char[strlen(numeCompanie) + 1];
+		strcpy_s(this->numeCompanie, strlen(numeCompanie) + 1, numeCompanie);
+
+		this->domeniuActivitate = domeniuActivitate;
+		this->cifraAfaceri = cifraAfaceri;
+		this->anInfiintare = anInfiintare;
+		this->nrAngajati = nrAngajati;
+
+		this->salariiAngajati = new float[nrAngajati];
+		for (int i = 0; i < nrAngajati; i++) {
+			this->salariiAngajati[i] = salariiAngajati[i];
+		}
+
+	}
 
 
 
@@ -115,7 +132,7 @@ public:
 
 };
 
-
+int Companie::nrCompanii = 0;
 
 
 
@@ -129,6 +146,9 @@ void main() {
 	Companie companieDefault;
 	cout << endl << "Id-ul companiei -> prin constructorul implicit este: " << companieDefault.getIdCompanie();
 
+	//apel+testare constructor cu toti param
+	Companie companie("Oracle", "IT", 15000, 1995, 3, vector);
+	cout << endl << "Id-ul companiei -> prin constructorul cu toti parametrii este: " << companie.getIdCompanie();
 
 
 
