@@ -85,8 +85,16 @@ public:
 		}
 	}
 	
+	//constructor implicit
 
-
+	Companie() : idCompanie(++nrCompanii) { //cerinta constructorul implicit
+		this->numeCompanie = nullptr;
+		this->domeniuActivitate = " Medical";
+		this->cifraAfaceri = 144.3;
+		this->anInfiintare = 1994;
+		this->nrAngajati = 0;
+		this->salariiAngajati = nullptr;
+	}
 
 
 
@@ -113,4 +121,25 @@ public:
 
 
 void main() {
+
+	int nrAngajati = 3;
+	float* vector = new float[3] { 4000, 5000, 7000};
+
+	//apel+testare constructor implicit
+	Companie companieDefault;
+	cout << endl << "Id-ul companiei -> prin constructorul implicit este: " << companieDefault.getIdCompanie();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
