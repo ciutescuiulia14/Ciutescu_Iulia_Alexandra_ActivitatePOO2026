@@ -92,7 +92,30 @@ public:
 		this->salariiActori = nullptr;
 	}
 
+	//constructor cu toti param
+	Film(const char* titlu, string regizor, float durata, int nrActori, const float* salariiActori) :idFilm(++nrFilme) {
+		if (titlu != nullptr && strlen(titlu) > 0) {
+			this->titlu = new char[strlen(titlu) + 1];
+			strcpy_s(this->titlu, strlen(titlu) + 1, titlu);
+		}
+		else {
+			this->titlu = nullptr;
+		}
+		this->regizor = regizor;
+		this->durata = durata;
+		this->nrActori = nrActori;
 
+		if (salariiActori != nullptr && nrActori > 0) {
+			this->salariiActori = new float[nrActori];
+			for (int i = 0; i < nrActori; i++) {
+				this->salariiActori[i] = salariiActori[i];
+			}
+		}
+		else {
+			this->nrActori = 0;
+			this->salariiActori = nullptr;
+		}
+	}
 
 	
 
@@ -130,7 +153,9 @@ float vector[] = { 4000.5f, 5000.5f, 7000.5f };
 	Film filmDefault;
 	cout << endl << "Id-ul filmului -> prin constructor implicit este: " << filmDefault.getIdFilm();
 
-
+	//apel+testare construtor cu toti param
+	Film film("Avatar", "James Cameron", 140, 3, vector);
+	cout << endl << "Id-ul filmului -> prin constructor cu toti param este: " << film.getIdFilm();
 
 
 
