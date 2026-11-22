@@ -129,7 +129,33 @@ public:
 
 	}
 
+	//constructor de copiere
+	Companie(const Companie& copie) : idCompanie(++nrCompanii) {
 
+		if (copie.numeCompanie != nullptr) {
+			this->numeCompanie = new char[strlen(copie.numeCompanie) + 1];
+			strcpy_s(this->numeCompanie, strlen(copie.numeCompanie) + 1, copie.numeCompanie);
+		}
+		else {
+			this->numeCompanie = nullptr;
+		}
+
+		this->domeniuActivitate = copie.domeniuActivitate;
+		this->cifraAfaceri = copie.cifraAfaceri;
+		this->anInfiintare = copie.anInfiintare;
+		this->nrAngajati = copie.nrAngajati;
+
+
+		if (copie.salariiAngajati != nullptr) {
+			this->salariiAngajati = new float[copie.nrAngajati];
+			for (int i = 0; i < copie.nrAngajati; i++) {
+				this->salariiAngajati[i] = copie.salariiAngajati[i];
+			}
+		}
+		else {
+			this->salariiAngajati = nullptr;
+		}
+	}
 
 
 
@@ -168,6 +194,9 @@ void main() {
 	cout << endl << "Id - ul companiei -> prin constructorul cu 1 parametru este : " << companie1.getIdCompanie() << " si numele este: " << companie1.getNumeCompanie();
 
 
+	//apel+testare constructor de copiere
+	Companie companie2 = companie;
+	cout << endl << "Id - ul companiei -> prin constructorul de copiere este : " << companie2.getIdCompanie();
 
 
 
