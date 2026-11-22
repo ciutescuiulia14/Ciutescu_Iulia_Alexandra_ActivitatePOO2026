@@ -134,7 +134,21 @@ public:
 
 	}
 
+	//constructor cu 2 param
+	Film(const char* titlu, string regizor) : idFilm(++nrFilme) {
+		if (titlu != nullptr && strlen(titlu) > 0) {
+			this->titlu = new char[strlen(titlu) + 1];
+			strcpy_s(this->titlu, strlen(titlu) + 1, titlu);
+		}
 
+		else {
+			this->titlu = nullptr;
+		}
+
+		this->durata = 0;
+		this->nrActori = 0;
+		this->salariiActori = nullptr;
+	}
 
 
 
@@ -174,7 +188,9 @@ float vector[] = { 4000.5f, 5000.5f, 7000.5f };
 	//apel+testare construtor cu 1 param
 	Film film1Param("Alien");
 	cout << endl << "Id-ul filmului -> prin constructor cu 1 param este: " << film1Param.getIdFilm();
-
+	//apel + testare construtor cu 2 param
+	Film film2Param("Titanic", "James Cmeron");
+	cout << endl << "Id-ul filmului -> prin constructor cu 2 param este: " << film2Param.getIdFilm();
 
 return 0;
 }
