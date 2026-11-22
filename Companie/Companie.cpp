@@ -115,6 +115,19 @@ public:
 
 	}
 
+	//constructor cu 1 parametru
+
+	Companie(const char* numeCompanie) : idCompanie(++nrCompanii) {  
+		this->numeCompanie = new char[strlen(numeCompanie) + 1];
+		strcpy_s(this->numeCompanie, strlen(numeCompanie) + 1, numeCompanie);
+
+		this->domeniuActivitate = "Necunoscut";
+		this->cifraAfaceri = 0;
+		this->anInfiintare = 0;
+		this->nrAngajati = 0;
+		this->salariiAngajati = nullptr;
+
+	}
 
 
 
@@ -150,7 +163,9 @@ void main() {
 	Companie companie("Oracle", "IT", 15000, 1995, 3, vector);
 	cout << endl << "Id-ul companiei -> prin constructorul cu toti parametrii este: " << companie.getIdCompanie();
 
-
+	//apel+testare constructor cu 1 param
+	Companie companie1("Oracle");
+	cout << endl << "Id - ul companiei -> prin constructorul cu 1 parametru este : " << companie1.getIdCompanie() << " si numele este: " << companie1.getNumeCompanie();
 
 
 
