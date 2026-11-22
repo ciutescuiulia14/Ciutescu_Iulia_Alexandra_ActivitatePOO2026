@@ -197,16 +197,15 @@ public:
 		}
 	}
 
-
-
-
-
-
-
-
-
-
-
+	//destructor
+	~Companie() {
+		if (this->numeCompanie != nullptr) {
+			delete[] this->numeCompanie;
+		}
+		if (this->salariiAngajati != nullptr) {
+			delete[] this->salariiAngajati;
+		}
+	}
 
 };
 
