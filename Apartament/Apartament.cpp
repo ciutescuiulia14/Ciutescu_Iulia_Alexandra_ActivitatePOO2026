@@ -131,7 +131,39 @@ public:
 	}
 	
 
-	//cosntructor de copiere
+	//constructor de copiere
+	Apartament(const Apartament& copie) : idApartament(++numarApartamente) {
+		cout << endl << "Apel constructor de copiere";
+
+		this->complexRezidential = copie.complexRezidential;
+		this->suprafata = copie.suprafata;
+		this->etaj = copie.etaj;
+		this->nrCamere = copie.nrCamere;
+
+		if (copie.suprafeteCamere != nullptr) {
+			this->suprafeteCamere = new float[copie.nrCamere];
+			for (int i = 0; i < copie.nrCamere; i++) {
+				this->suprafeteCamere[i] = copie.suprafeteCamere[i];
+			}
+
+		}
+		else {
+			this->suprafeteCamere = nullptr;
+		}
+
+
+		if (copie.adresa != nullptr) {
+			this->adresa = new char[strlen(copie.adresa + 1)];
+			strcpy_s(this->adresa, strlen(copie.adresa) + 1, copie.adresa);
+		}
+		else {
+			this->adresa = nullptr;
+		}
+
+	}
+
+
+
 
 
 };
@@ -166,9 +198,9 @@ int main() {
 	Apartament apartament("Lalelelor", "Central", 70, 8, 3, vector);
 	cout << endl << "Id-ul apartament bazat pe constructorul cu toti parametrii: " << apartament.getIdApartament();
 
+	Apartament apartament2 = apartament;
 
-
-
+	cout << endl << "Id-ul apartament bazat pe constructorul de copiere: " << apartament2.getIdApartament();
 
 
 
