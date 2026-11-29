@@ -111,12 +111,27 @@ public:
 		this->adresa = nullptr;
 	}
 
+	//constructor cu toti parametrii
+	Apartament(const char* adresa, string complexRezidential, float suprafata, int etaj, int nrCamere,
+		const float* suprafeteCamere) : idApartament(++numarApartamente) {
+		this->complexRezidential = complexRezidential;
+		this->suprafata = suprafata;
+		this->etaj = etaj;
+		this->nrCamere = nrCamere;
 
 
+		this->suprafeteCamere = new float[nrCamere];
+		for (int i = 0; i < nrCamere; i++) {
+			this->suprafeteCamere[i] = suprafeteCamere[i];
+		}
 
 
+		this->adresa = new char[strlen(adresa + 1)];
+		strcpy_s(this->adresa, strlen(adresa) + 1, adresa);
+	}
+	
 
-
+	//cosntructor de copiere
 
 
 };
@@ -145,10 +160,11 @@ int main() {
 
 	int camere = 3;
 	float* vector = new float[3] { 15, 20, 25};
-	Apartament apartament;
-	cout << endl << apartament.getIdApartament();
+	Apartament apartamentDefault;
+	cout << endl << apartamentDefault.getIdApartament();
 
-
+	Apartament apartament("Lalelelor", "Central", 70, 8, 3, vector);
+	cout << endl << "Id-ul apartament bazat pe constructorul cu toti parametrii: " << apartament.getIdApartament();
 
 
 
