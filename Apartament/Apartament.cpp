@@ -162,29 +162,51 @@ public:
 
 	}
 
+	//operator =
+
+	void operator=(const Apartament& copie) {
+		cout << endl << "operator=";
+		if (this == &copie) return;
+		this->complexRezidential = copie.complexRezidential;
+		this->suprafata = copie.suprafata;
+		this->etaj = copie.etaj;
+		this->nrCamere = copie.nrCamere;
+
+		if (this->suprafeteCamere != nullptr) {
+			delete[] this->suprafeteCamere;
+			this->suprafeteCamere = nullptr;
+		}
+		if (copie.suprafeteCamere != nullptr) {
+			this->suprafeteCamere = new float[copie.nrCamere];
+			for (int i = 0; i < copie.nrCamere; i++) {
+				this->suprafeteCamere[i] = copie.suprafeteCamere[i];
+			}
+
+		}
+		else {
+			this->suprafeteCamere = nullptr;
+		}
+		if (this->adresa != nullptr) {
+			delete[]this->adresa;
+			this->adresa = nullptr;
+		}
+		if (copie.adresa != nullptr) {
+			this->adresa = new char[strlen(copie.adresa + 1)];
+			strcpy_s(this->adresa, strlen(copie.adresa) + 1, copie.adresa);
+		}
+		else {
+			this->adresa = nullptr;
+		}
 
 
+
+
+	}
 
 
 };
 
 int Apartament::numarApartamente = 0;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -202,7 +224,8 @@ int main() {
 
 	cout << endl << "Id-ul apartament bazat pe constructorul de copiere: " << apartament2.getIdApartament();
 
-
+	apartamentDefault = apartament;
+	cout << endl << "Id-ul apartament bazat pe operatorul=  " << apartamentDefault.getIdApartament();
 
 
 
