@@ -60,7 +60,7 @@ public:
 	}
 
 	void setSuprafeteCamere(int nrCamere, float* suprafeteCamere) {
-		if (nrCamere > 0 && setSuprafeteCamere != nullptr) {
+		if (nrCamere > 0 && suprafeteCamere != nullptr) {
 			this->nrCamere = nrCamere;
 			if (this->suprafeteCamere != nullptr) {
 				delete[] this->suprafeteCamere;
@@ -100,6 +100,25 @@ public:
 		return this->nrCamere;
 	}
 
+
+	//constructor implict
+	Apartament() : idApartament(++numarApartamente) {
+		this->complexRezidential = "Central";
+		this->suprafata = 60;
+		this->etaj = 6;
+		this->nrCamere = 0;
+		this->suprafeteCamere = nullptr;
+		this->adresa = nullptr;
+	}
+
+
+
+
+
+
+
+
+
 };
 
 int Apartament::numarApartamente = 0;
@@ -123,6 +142,26 @@ int Apartament::numarApartamente = 0;
 
 
 int main() {
+
+	int camere = 3;
+	float* vector = new float[3] { 15, 20, 25};
+	Apartament apartament;
+	cout << endl << apartament.getIdApartament();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	return 0;
 
 
