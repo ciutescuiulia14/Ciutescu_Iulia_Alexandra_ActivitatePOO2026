@@ -237,7 +237,10 @@ public:
 		f.suprafata += valoareDeAdaugatLaSuprafata;
 		return f;
 	}
-
+	//op de comparatie
+	bool operator<(const Apartament f) {
+		return this->suprafata < f.suprafata;
+	}
 };
 
 int Apartament::numarApartamente = 0;
@@ -277,7 +280,14 @@ int main() {
 
 	apartament.afisareApartament();
 
-
+	//operator de comparatie
+	if (apartament < apartament2) {
+		cout << endl << "primul apartament are suprafata mai mica decat al 2";
+	}
+	else
+	{
+		cout << endl << " al 2 lea apartament are suprafata mai mica sau egala";
+	}
 
 	return 0;
 
