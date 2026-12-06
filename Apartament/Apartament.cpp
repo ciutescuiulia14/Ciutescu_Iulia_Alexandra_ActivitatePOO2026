@@ -219,7 +219,15 @@ public:
 			cout << this->getSuprafataCamera(this->getNrCamere() - 1) << ".";
 		}
 	}
-
+	//destructor
+	~Apartament() {
+		if (this->suprafeteCamere != nullptr) {
+			delete[] this->suprafeteCamere;
+		}
+		if (this->adresa != nullptr) {
+			delete[] this->adresa;
+		}
+	}
 	
 
 
