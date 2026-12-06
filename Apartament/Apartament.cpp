@@ -198,10 +198,29 @@ public:
 			this->adresa = nullptr;
 		}
 
-
-
-
 	}
+	
+	//functia de afisare
+	void afisareApartament() {
+		cout << endl << this->getIdApartament() << " Apartamentul de la adresa ";
+		if (this->getAdresa() != nullptr) {
+			cout << this->getAdresa();
+		}
+		else {
+			cout << "Neidentificat";
+		}
+		cout << " se afla in complexul rezidential " << this->getComplexRezidential() << " , suprafata este de  " << this->getSuprafata() << " mp, se afla la etajul " <<
+			this->getEtaj() << " . Contine " << this->getNrCamere() << " camere";
+		if (this->getNrCamere() > 0) {
+			cout << " are urmatoarele suprafete: ";
+			for (int i = 0; i < this->getNrCamere() - 1; i++) {
+				cout << this->getSuprafataCamera(i) << ", ";
+			}
+			cout << this->getSuprafataCamera(this->getNrCamere() - 1) << ".";
+		}
+	}
+
+	
 
 
 };
@@ -228,7 +247,9 @@ int main() {
 	cout << endl << "Id-ul apartament bazat pe operatorul=  " << apartamentDefault.getIdApartament();
 
 
-
+	apartament.afisareApartament();
+	apartament2.afisareApartament();
+	apartamentDefault.afisareApartament();
 
 
 
