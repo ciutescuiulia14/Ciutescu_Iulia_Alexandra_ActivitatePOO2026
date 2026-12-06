@@ -248,7 +248,10 @@ public:
 		return this->etaj != 0;
 	}
 
-
+	//operator functie
+	float operator()(int pozitie) {
+		return this->getSuprafataCamera(pozitie);
+	}
 
 };
 
@@ -307,6 +310,16 @@ int main() {
 
 		cout << endl << "apartamentul se afla la parter";
 	}
+
+
+
+	//op functie
+	cout << endl << apartament(2);
+
+
+
+
+
 
 
 
