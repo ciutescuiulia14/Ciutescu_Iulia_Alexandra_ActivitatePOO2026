@@ -253,6 +253,19 @@ public:
 		return this->getSuprafataCamera(pozitie);
 	}
 
+	//operator index
+	char& operator[](int index) {
+		if (this->adresa != nullptr && index >= 0 && index < strlen(this->adresa)) {
+			return this->adresa[index];
+		}
+		else {
+			throw "indexul nu se afla in interval";
+		}
+	}
+
+
+
+
 };
 
 int Apartament::numarApartamente = 0;
@@ -317,7 +330,11 @@ int main() {
 	cout << endl << apartament(2);
 
 
-
+	//op de indexare
+	cout << endl << "Litera de pe pozitia 2 din adresa este: " << apartament[1];
+	apartament[1] = 'e';
+	cout << endl << "Litera de pe pozitia 2 din adresa este: " << apartament[1];
+	apartament.afisareApartament();
 
 
 
