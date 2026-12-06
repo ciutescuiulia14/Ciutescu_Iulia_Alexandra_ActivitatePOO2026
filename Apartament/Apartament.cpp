@@ -241,6 +241,15 @@ public:
 	bool operator<(const Apartament f) {
 		return this->suprafata < f.suprafata;
 	}
+
+
+	//op negatie
+	bool operator!() {
+		return this->etaj != 0;
+	}
+
+
+
 };
 
 int Apartament::numarApartamente = 0;
@@ -288,6 +297,18 @@ int main() {
 	{
 		cout << endl << " al 2 lea apartament are suprafata mai mica sau egala";
 	}
+
+
+	//op de negatie 
+	if (!apartament) {
+		cout << endl << "apartamentul nu se afla la parter";
+	}
+	else {
+
+		cout << endl << "apartamentul se afla la parter";
+	}
+
+
 
 	return 0;
 
