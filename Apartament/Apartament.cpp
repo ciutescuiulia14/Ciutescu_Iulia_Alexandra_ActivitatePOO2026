@@ -44,8 +44,8 @@ public:
 			if (this->adresa != nullptr) {
 				delete[] this->adresa;
 			}
-			this->adresa = new char[strlen(adresa + 1)];
-			strcpy_s(this->adresa, strlen(adresa + 1), adresa);
+			this->adresa = new char[strlen(adresa)+ 1];
+			strcpy_s(this->adresa, strlen(adresa)+1, adresa);
 		}
 	}
 
@@ -126,7 +126,7 @@ public:
 		}
 
 
-		this->adresa = new char[strlen(adresa + 1)];
+		this->adresa = new char[strlen(adresa) + 1];
 		strcpy_s(this->adresa, strlen(adresa) + 1, adresa);
 	}
 	
@@ -153,7 +153,7 @@ public:
 
 
 		if (copie.adresa != nullptr) {
-			this->adresa = new char[strlen(copie.adresa + 1)];
+			this->adresa = new char[strlen(copie.adresa) + 1];
 			strcpy_s(this->adresa, strlen(copie.adresa) + 1, copie.adresa);
 		}
 		else {
@@ -191,7 +191,7 @@ public:
 			this->adresa = nullptr;
 		}
 		if (copie.adresa != nullptr) {
-			this->adresa = new char[strlen(copie.adresa + 1)];
+			this->adresa = new char[strlen(copie.adresa)+1];
 			strcpy_s(this->adresa, strlen(copie.adresa) + 1, copie.adresa);
 		}
 		else {
@@ -229,7 +229,14 @@ public:
 		}
 	}
 	
-
+	void operator +=(float valoareDeAdaugatLaSuprafata) {
+		this->suprafata += valoareDeAdaugatLaSuprafata;
+	}
+	
+	friend Apartament operator+=(float valoareDeAdaugatLaSuprafata, Apartament& f) {
+		f.suprafata += valoareDeAdaugatLaSuprafata;
+		return f;
+	}
 
 };
 
@@ -247,6 +254,9 @@ int main() {
 	Apartament apartament("Lalelelor", "Central", 70, 8, 3, vector);
 	cout << endl << "Id-ul apartament bazat pe constructorul cu toti parametrii: " << apartament.getIdApartament();
 
+	delete[] vector;
+
+
 	Apartament apartament2 = apartament;
 
 	cout << endl << "Id-ul apartament bazat pe constructorul de copiere: " << apartament2.getIdApartament();
@@ -259,6 +269,13 @@ int main() {
 	apartament2.afisareApartament();
 	apartamentDefault.afisareApartament();
 
+	//operator +=
+	apartament += 0.1;
+
+	//operator+=
+	0.1 += apartament;
+
+	apartament.afisareApartament();
 
 
 
