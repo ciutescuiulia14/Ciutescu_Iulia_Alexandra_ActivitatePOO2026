@@ -262,7 +262,26 @@ public:
 			throw "indexul nu se afla in interval";
 		}
 	}
+	//operator de afisare
+	friend void operator<<(ostream& out, Apartament f) {
+		out << endl << "Id: " << f.idApartament;
+		out << endl << (f.adresa != nullptr ? "Adresa : " + string(f.adresa) : "Adresa nespecificata");
+		out << endl << " Complex rezidential: " << f.complexRezidential;
+		out << endl << "Suprafata: " << f.suprafata;
+		out << endl << "Etaj: " << f.etaj;
+		out << endl << "Nr camere: " << f.nrCamere;
+		if (f.suprafeteCamere != nullptr && f.nrCamere > 0) {
+			out << endl << "Suprafete camere: ";
+			for (int i = 0; i < f.getNrCamere() - 1; i++) {
+				out << f.getSuprafataCamera(i) << ",";
+			}
+			out << f.getSuprafataCamera(f.getNrCamere() - 1) << ".";
+		}
+		else {
+			out << endl << "Suprafete camere nespecificate";
+		}
 
+	}
 
 
 
@@ -336,8 +355,9 @@ int main() {
 	cout << endl << "Litera de pe pozitia 2 din adresa este: " << apartament[1];
 	apartament.afisareApartament();
 
+	
 
-
+	apartament.afisareApartament();
 
 
 	return 0;
