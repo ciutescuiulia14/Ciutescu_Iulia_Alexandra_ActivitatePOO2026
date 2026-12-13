@@ -287,6 +287,15 @@ public:
 	// operator >> 
 	friend void operator>>(istream& in, Apartament& f);
 
+	//operator cast
+	explicit operator int() {
+		return this->etaj;
+	}
+
+
+
+
+
 };
 
 //operator >>
@@ -403,7 +412,8 @@ int main() {
 	cout << apartament;
 
 
-	//operatorul >>
+	//operator cast
+	cout << endl << (int)apartament;
 
 
 
