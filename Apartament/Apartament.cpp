@@ -456,8 +456,19 @@ int main() {
 	vectorApartamente.pop_back();
 	cout << endl << "Dupa pop_back: ", vectorApartamente.size();
 
+	//stl list
+	cout << endl << endl << "STL list";
+	list<Apartament> listaApartamente;
+	listaApartamente.push_back(apartament);
+	listaApartamente.push_back(apartament2);
+	listaApartamente.push_front(apartamentDefault);
 
-
+	for (auto it = listaApartamente.begin(); it != listaApartamente.end(); it++) {
+		cout << *it;
+		cout << endl;
+	}
+	listaApartamente.pop_front();
+	cout << endl << "Dupa pop_front: " << listaApartamente.size();
 	return 0;
 
 
