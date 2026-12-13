@@ -291,7 +291,12 @@ public:
 	explicit operator int() {
 		return this->etaj;
 	}
-
+	//op postincrementare
+	Apartament operator++(int) {
+		Apartament copie = *this;
+		this->etaj++;
+			return copie;
+	}
 
 
 
@@ -415,7 +420,9 @@ int main() {
 	//operator cast
 	cout << endl << (int)apartament;
 
-
+	//op postincrementare
+	Apartament f1 = apartament++;
+	cout << f1;
 
 	return 0;
 
