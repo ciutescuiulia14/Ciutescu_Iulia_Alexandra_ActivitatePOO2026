@@ -498,6 +498,24 @@ int main() {
 	mapApartamente.erase("Unirii");
 	cout << endl << "Dupa stergere: " << mapApartamente.size();
 
+//stl stack
+	cout << endl << endl << "STL stack";
+	stack<Apartament> stivaApartamente;
+	stivaApartamente.push(apartament);
+	stivaApartamente.push(apartament2);
+	stivaApartamente.push(apartamentDefault);
+	while (!stivaApartamente.empty()) {
+		cout << stivaApartamente.top();
+		cout << endl;
+		stivaApartamente.pop();
+	}
+	cout << endl << "Elementele care au ramas in stiva sunt: " << stivaApartamente.size();
+	cout << endl << endl << "Total obiecte create ( + STL-urile): " << Apartament::getNumarApartamente() << endl;
+
+
+
+
+
 
 
 	return 0;
