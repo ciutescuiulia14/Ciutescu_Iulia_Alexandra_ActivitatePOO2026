@@ -469,7 +469,7 @@ int main() {
 	}
 	listaApartamente.pop_front();
 	cout << endl << "Dupa pop_front: " << listaApartamente.size();
-	return 0;
+	
 
 	//stl set
 	cout << endl << endl << "STL set";
@@ -483,5 +483,23 @@ int main() {
 	cout << endl << "Numar suprafete distincte: " << setSuprafete.size();
 	setSuprafete.erase(apartament2.getSuprafata());
 	cout << endl << "Dupa stergere: " << setSuprafete.size();
+
+	//stl map
+	cout << endl << endl << "STL map";
+	map<string, float> mapApartamente;
+	mapApartamente["Lalelelor"] = 70;
+	mapApartamente["Unirii"] = 85;
+	if (apartament.getAdresa() != nullptr) {
+		mapApartamente[apartament.getAdresa()] = apartament.getSuprafata();
+	}
+	for (auto it = mapApartamente.begin(); it != mapApartamente.end();it++) {
+		cout << endl << it->first << " : " << it->second;
+	}
+	mapApartamente.erase("Unirii");
+	cout << endl << "Dupa stergere: " << mapApartamente.size();
+
+
+
+	return 0;
 
 }
