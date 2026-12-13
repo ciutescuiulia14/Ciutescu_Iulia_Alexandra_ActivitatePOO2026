@@ -331,6 +331,58 @@ public:
 		}
 		fisier.close();return static_cast<bool>(fisier);
 	}
+	//deserializare binara
+	bool deserializareBinara(const string& numeFisier) {
+		ifstream fisier(numeFisier, ios::binary);
+		if (!fisier)
+			return false;
+		int lungimeAdresa, lungimeComplex, etajNou, nrCamereNoi;
+		float suprafataNoua;
+		string adresaNoua, complexNou;
+		if (!fisier.read(reinterpret_cast<char*>(&lungimeAdresa), sizeof(int)) || lungimeAdresa < -1 || lungimeAdresa > 1000000)
+			return false;
+		if (lungimeAdresa > 0) {
+			adresaNoua.resize(lungimeAdresa);
+			if (!fisier.read(&adresaNoua[0], lungimeAdresa))
+				return false;
+		}
+		if (!fisier.read(reinterpret_cast<char*>(&lungimeComplex), sizeof(int)) || lungimeComplex < 0 || lungimeComplex > 1000000)
+			return false;
+		complexNou.resize(lungimeComplex);
+		if (lungimeComplex > 0 && !fisier.read(&complexNou[0], lungimeComplex))
+			return false;
+		if (!fisier.read(reinterpret_cast<char*>(&suprafataNoua), sizeof(float)))
+			return false;
+		if (!fisier.read(reinterpret_cast<char*>(&etajNou), sizeof(int)))
+			return false;
+		if (!fisier.read(reinterpret_cast<char*>(&nrCamereNoi), sizeof(int)) || nrCamereNoi<0||nrCamereNoi> 1000000)
+			return false;
+		vector<float> camereNoi(nrCamereNoi);
+		for (int i = 0; i < nrCamereNoi; i++) {
+			if( ! fisier.read(reinterpret_cast<char*>(&camereNoi[i]), sizeof(float)))
+				return false;
+		}
+		delete[] this->adresa;
+		this->adresa = nullptr;
+		if (lungimeAdresa >= 0) {
+			this->adresa = new char[lungimeAdresa + 1];
+			strcpy_s(this->adresa, lungimeAdresa + 1, adresaNoua.c_str());
+		}
+		this->complexRezidential = complexNou;
+		this->suprafata = suprafataNoua;
+		this->etaj = etajNou;
+
+		delete[]this->suprafeteCamere;
+		this->suprafeteCamere = nullptr;
+		this->nrCamere = nrCamereNoi;
+		if (nrCamereNoi > 0) {
+			this->suprafeteCamere = new float[nrCamereNoi];
+			for (int i = 0; i < nrCamereNoi; i++) {
+				this->suprafeteCamere[i] = camereNoi[i];
+			}
+		}
+		return true;
+	}
 };
 
 //operator >>
@@ -542,6 +594,23 @@ int main() {
 		return 1;
 	}
 	cout << "Date salvate in apartament.bin.\n";
+
+
+// deserializare binara
+
+	Apartament apartamentCitit;
+	cout << "Inainte de citire: ";
+	apartamentCitit.afisareApartament();
+	if (!apartamentCitit.deserializareBinara("apartament.bin")) {
+		cout << "Eroare la citirea fisierului.\n";
+		return 1;
+	}
+	cout << " Dupa citire - date recuperate din fisier: \n";
+	cout << apartamentCitit;
+	cout << "Id-ul obiectului destinatie a fost pastrat.\n";
+
+
+
 	return 0;
 
 }
