@@ -7,6 +7,7 @@
 #include<set>
 #include<map>
 #include<stack>
+#include<fstream>
 using namespace std;
 
 
@@ -307,8 +308,29 @@ public:
 		this->etaj++;
 		return *this;
 	}
+	//serializare binara
+	bool serializareBinara(const string& numeFisier) {
+		ofstream fisier(numeFisier, ios::binary);
+		if (!fisier) return false;
 
+		// char*: lungimea, apoi caracterele. -1 inseamna nullptr.
+		int lungimeAdresa = this->adresa ? static_cast<int>(strlen(this->adresa)) : -1;
+		fisier.write(reinterpret_cast<const char*>(&lungimeAdresa), sizeof(int));
+		if (lungimeAdresa > 0) {
+			fisier.write(this->adresa, lungimeAdresa);
+		}
+		int lungimeComplex = static_cast<int>(this->complexRezidential.size());
+		fisier.write(reinterpret_cast<const char*>(&lungimeComplex), sizeof(int));
+		fisier.write(this->complexRezidential.c_str(), lungimeComplex);
 
+		fisier.write(reinterpret_cast<const char*>(&this->suprafata), sizeof(float));
+		fisier.write(reinterpret_cast<const char*>(&this->etaj), sizeof(int));
+		fisier.write(reinterpret_cast<const char*>(&this->nrCamere), sizeof(int));
+		for (int i = 0; i < this->nrCamere; i++) {
+			fisier.write(reinterpret_cast<const char*>(&this->suprafeteCamere[i]), sizeof(float));
+		}
+		fisier.close();return static_cast<bool>(fisier);
+	}
 };
 
 //operator >>
@@ -512,12 +534,14 @@ int main() {
 	cout << endl << "Elementele care au ramas in stiva sunt: " << stivaApartamente.size();
 	cout << endl << endl << "Total obiecte create ( + STL-urile): " << Apartament::getNumarApartamente() << endl;
 
-
-
-
-
-
-
+	//serializare binara
+	cout << "Obiectul salvat: ";
+	apartament.afisareApartament();
+	if (!apartament.serializareBinara("apartament.bin")) {
+		cout << "Eroare la scrierea fisierului.\n";
+		return 1;
+	}
+	cout << "Date salvate in apartament.bin.\n";
 	return 0;
 
 }
