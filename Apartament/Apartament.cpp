@@ -297,8 +297,11 @@ public:
 		this->etaj++;
 			return copie;
 	}
-
-
+	//op preincrementare
+	Apartament operator++() {
+		this->etaj++;
+		return *this;
+	}
 
 
 };
@@ -424,6 +427,16 @@ int main() {
 	Apartament f1 = apartament++;
 	cout << f1;
 
+	//op preincrementare
+	Apartament f2 = ++apartament;
+	cout << f2;
+
+
+
+	cout << endl << "Am initializat: " << Apartament::getNumarApartamente() << " obiect/e";
+
+
+	//
 	return 0;
 
 
