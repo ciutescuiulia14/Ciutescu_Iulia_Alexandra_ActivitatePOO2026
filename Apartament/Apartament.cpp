@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 #include<cstring>
+#include<iomanip>
 using namespace std;
 
 
@@ -263,7 +264,7 @@ public:
 		}
 	}
 	//operator de afisare
-	friend void operator<<(ostream& out, Apartament f) {
+	friend void operator<<(ostream& out, Apartament& f) {
 		out << endl << "Id: " << f.idApartament;
 		out << endl << (f.adresa != nullptr ? "Adresa : " + string(f.adresa) : "Adresa nespecificata");
 		out << endl << " Complex rezidential: " << f.complexRezidential;
@@ -283,9 +284,48 @@ public:
 
 	}
 
-
+	// operator >> 
+	friend void operator>>(istream& in, Apartament& f);
 
 };
+
+//operator >>
+void operator >>(istream& in, Apartament& f) {
+	cout << endl << "Adresa:";
+	if (f.adresa != nullptr) {
+		delete[] f.adresa;
+		f.adresa = nullptr;
+	}
+	char buffer[20];
+	in >> ws;
+	in.getline(buffer, 20);
+	if (!in)
+		return;
+	f.adresa = new char[strlen(buffer) + 1];
+	strcpy_s(f.adresa, strlen(buffer) + 1, buffer);
+	cout << endl << "Complex rezidential: ";
+	getline(in,f.complexRezidential);
+	cout << endl << "Suprafata: ";
+	in >> f.suprafata;
+	cout << endl << "Etaj: ";
+	in >> f.etaj;
+	cout << endl << "Nr camere: ";
+	in >> f.nrCamere;
+	if (f.nrCamere < 0)
+		f.nrCamere = 0;
+	if (f.suprafeteCamere != nullptr) {
+		delete[]f.suprafeteCamere;
+		f.suprafeteCamere = nullptr;
+	}
+	cout << endl << "Suprafete camere: ";
+	f.suprafeteCamere = new float[f.nrCamere];
+	for (int i = 0; i < f.getNrCamere(); i++) {
+		cout << endl << "Suprafete[" << i << "]: ";
+		in >> f.suprafeteCamere[i];
+	}
+}
+
+
 
 int Apartament::numarApartamente = 0;
 
@@ -358,6 +398,13 @@ int main() {
 	
 
 	apartament.afisareApartament();
+
+	cin >> apartament;
+	cout << apartament;
+
+
+	//operatorul >>
+
 
 
 	return 0;
