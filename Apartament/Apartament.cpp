@@ -2,6 +2,11 @@
 #include<string>
 #include<cstring>
 #include<iomanip>
+#include<vector>
+#include<list>
+#include<set>
+#include<map>
+#include<stack>
 using namespace std;
 
 
@@ -351,14 +356,14 @@ int Apartament::numarApartamente = 0;
 int main() {
 
 	int camere = 3;
-	float* vector = new float[3] { 15, 20, 25};
+	float* vectorCamere = new float[3] { 15, 20, 25};
 	Apartament apartamentDefault;
 	cout << endl << apartamentDefault.getIdApartament();
 
-	Apartament apartament("Lalelelor", "Central", 70, 8, 3, vector);
+	Apartament apartament("Lalelelor", "Central", 70, 8, 3, vectorCamere);
 	cout << endl << "Id-ul apartament bazat pe constructorul cu toti parametrii: " << apartament.getIdApartament();
 
-	delete[] vector;
+	delete[] vectorCamere;
 
 
 	Apartament apartament2 = apartament;
@@ -436,7 +441,23 @@ int main() {
 	cout << endl << "Am initializat: " << Apartament::getNumarApartamente() << " obiect/e";
 
 
-	//
+	//stl vector
+	cout << endl << " Stl vector";
+	vector<Apartament> vectorApartamente;
+	vectorApartamente.push_back(apartament);
+	vectorApartamente.push_back(apartament2);
+	vectorApartamente.push_back(apartamentDefault);
+
+	for (size_t i = 0; i < vectorApartamente.size(); i++) {
+		cout << vectorApartamente[i];
+		cout << endl;
+	}
+	cout << endl << "numar elemnete: " << vectorApartamente.size();
+	vectorApartamente.pop_back();
+	cout << endl << "Dupa pop_back: ", vectorApartamente.size();
+
+
+
 	return 0;
 
 
