@@ -442,7 +442,7 @@ int main() {
 
 
 	//stl vector
-	cout << endl << " Stl vector";
+	cout << endl <<endl << " Stl vector";
 	vector<Apartament> vectorApartamente;
 	vectorApartamente.push_back(apartament);
 	vectorApartamente.push_back(apartament2);
@@ -471,7 +471,17 @@ int main() {
 	cout << endl << "Dupa pop_front: " << listaApartamente.size();
 	return 0;
 
-
-
+	//stl set
+	cout << endl << endl << "STL set";
+	set<float> setSuprafete;
+	setSuprafete.insert(apartament.getSuprafata());
+	setSuprafete.insert(apartament2.getSuprafata());
+	setSuprafete.insert(apartamentDefault.getSuprafata());
+	for (auto it = setSuprafete.begin(); it != setSuprafete.end(); it++) {
+		cout << endl << *it;
+	}
+	cout << endl << "Numar suprafete distincte: " << setSuprafete.size();
+	setSuprafete.erase(apartament2.getSuprafata());
+	cout << endl << "Dupa stergere: " << setSuprafete.size();
 
 }
