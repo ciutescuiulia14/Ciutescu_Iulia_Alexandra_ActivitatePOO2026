@@ -383,12 +383,18 @@ public:
 		}
 		return true;
 	}
-
+	//functie virtuala 1 
 	virtual string getTipApartament() {
 		return "Apartament";
 	}
+	//fuctie virtuala 2 
 
-
+	virtual float calculeazaSuprafataMedieCamere() {
+		if (this->nrCamere > 0 && this->suprafeteCamere != nullptr) {
+			return this->calculeazaSuprafataMedieCamere() / this->nrCamere;
+		}
+		return 0;
+	}
 
 };
 
@@ -616,7 +622,11 @@ int main() {
 	cout << apartamentCitit;
 	cout << "Id-ul obiectului destinatie a fost pastrat.\n";
 	Apartament* pApartament = &apartamentCitit;
+
+	//apel functie virtuala 1
 	cout << "tipul obiectului: " << pApartament->getTipApartament() <<endl;
+	//apel functie virtuala 2
+	cout << "Suma suprafetelor camerelor: " << pApartament->calculeazaSuprafataMedieCamere()<< "mp\n";
 
 	return 0;
 
