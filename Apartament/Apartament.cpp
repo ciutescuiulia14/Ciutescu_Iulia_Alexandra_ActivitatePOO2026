@@ -383,19 +383,30 @@ public:
 		}
 		return true;
 	}
-	//functie virtuala 1 
+	//functie virtuala 1 -returneaza tipul obiectului
 	virtual string getTipApartament() {
 		return "Apartament";
 	}
-	//fuctie virtuala 2 
+	//fuctie virtuala 2 -calc suprafata camerelor
 
+	virtual float calculeazaSuprafataTotalaCamere() {
+		float suma = 0;
+		if (this->suprafeteCamere != nullptr) {
+			for (int i = 0; i < this->nrCamere; i++) {
+				suma += this->suprafeteCamere[i];
+			}
+		}
+		return suma;
+	}
+	
+
+	// a 3 functie virtuala-suprafata medie a unei camere
 	virtual float calculeazaSuprafataMedieCamere() {
 		if (this->nrCamere > 0 && this->suprafeteCamere != nullptr) {
-			return this->calculeazaSuprafataMedieCamere() / this->nrCamere;
+			return this->calculeazaSuprafataTotalaCamere() / this->nrCamere;
 		}
 		return 0;
 	}
-
 };
 
 //operator >>
@@ -626,7 +637,7 @@ int main() {
 	//apel functie virtuala 1
 	cout << "tipul obiectului: " << pApartament->getTipApartament() <<endl;
 	//apel functie virtuala 2
-	cout << "Suma suprafetelor camerelor: " << pApartament->calculeazaSuprafataMedieCamere()<< "mp\n";
+	cout << "Suma suprafetelor camerelor: " << pApartament->calculeazaSuprafataTotalaCamere()<< "mp\n";
 
 	return 0;
 
