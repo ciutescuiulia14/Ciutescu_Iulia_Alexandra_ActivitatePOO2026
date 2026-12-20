@@ -383,6 +383,13 @@ public:
 		}
 		return true;
 	}
+
+	virtual string getTipApartament() {
+		return "Apartament";
+	}
+
+
+
 };
 
 //operator >>
@@ -608,8 +615,8 @@ int main() {
 	cout << " Dupa citire - date recuperate din fisier: \n";
 	cout << apartamentCitit;
 	cout << "Id-ul obiectului destinatie a fost pastrat.\n";
-
-
+	Apartament* pApartament = &apartamentCitit;
+	cout << "tipul obiectului: " << pApartament->getTipApartament() <<endl;
 
 	return 0;
 
