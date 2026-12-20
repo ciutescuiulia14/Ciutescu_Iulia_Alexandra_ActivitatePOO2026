@@ -638,7 +638,9 @@ int main() {
 	cout << "tipul obiectului: " << pApartament->getTipApartament() <<endl;
 	//apel functie virtuala 2
 	cout << "Suma suprafetelor camerelor: " << pApartament->calculeazaSuprafataTotalaCamere()<< "mp\n";
-
+	//apel functie virtuala 3
+	cout << "Numar camere: " << pApartament->getNrCamere() << endl;
+	cout << "Suprafata medie a unei camere: " << pApartament->calculeazaSuprafataMedieCamere() << "mp\n";
 	return 0;
 
 }
